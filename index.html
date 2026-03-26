@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Abbie! 🌻</title>
+    <style>
+        /* CSS STYLES */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFACD; 
+            color: #556B2F; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; 
+            text-align: center;
+            overflow-x: hidden; 
+            box-sizing: border-box;
+            /* Desktop Cursor */
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' style='font-size:24px'><text y='22'>🌻</text></svg>"), auto;
+        }
+
+        .container {
+            background-color: #FFFFFF;
+            padding: 30px 20px; 
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            max-width: 550px;
+            width: 100%; 
+            border-top: 10px solid #FFD700; 
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+            margin: 20px 0; 
+        }
+
+        h1 {
+            color: #DAA520; 
+            font-size: 2.2em; 
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .photo-container {
+            margin-bottom: 15px;
+        }
+
+        .abbie-img {
+            width: 180px; 
+            height: 180px;
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 5px solid #FFFACD;
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+            50% { transform: scale(1.03); box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        }
+
+        .intro {
+            font-size: 1.1em;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        button {
+            background-color: #FFD700; 
+            color: #333;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-bottom: 10px;
+            width: 100%; 
+            max-width: 300px; 
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' style='font-size:24px'><text y='22'>✨</text></svg>"), pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        button:hover {
+            background-color: #FFC107; 
+            transform: translateY(-2px);
+            animation: none; 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* MINI GAME STYLES */
+        #miniGame {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #FFF8DC;
+            border-radius: 15px;
+            border: 2px dashed #DAA520;
+            animation: fadeIn 0.8s ease-in;
+            display: none; 
+        }
+
+        #miniGame.visible-game {
+            display: block; 
+        }
+
+        .game-title {
+            font-size: 1.1em;
+            color: #DAA520;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .sunflower-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .flower-item {
+            font-size: 3em;
+            cursor: pointer;
+            transition: transform 0.3s, filter 0.3s;
+            user-select: none;
+        }
+
+        .flower-item:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        .flower-item.clicked {
+            filter: grayscale(0.5);
+            transform: scale(0.9);
+            cursor: default;
+        }
+
+        .reason-text {
+            font-size: 1.1em;
+            font-weight: 500;
+            color: #556B2F;
+            min-height: 25px;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        /* LETTER & VERSE STYLES */
+        #hiddenMessage {
+            display: none;
+        }
+
+        #hiddenMessage.visible {
+            display: block;
+            animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #FFF8DC; 
+            border-radius: 10px;
+            border-left: 5px solid #FFD700;
+            font-size: 1.05em;
+            line-height: 1.6;
+            text-align: left;
+            opacity: 0;
+        }
+        
+        .visible p { margin-bottom: 15px; }
+        .visible p:last-child { margin-bottom: 0; }
+
+        .bible-verse {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #FFFACD;
+            border-radius: 8px;
+            text-align: center;
+            font-style: italic;
+            color: #6B8E23;
+            border: 1px solid #EEE8AA;
+        }
+
+        .bible-verse strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #DAA520;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* CONFETTI */
+        .confetti {
+            position: fixed; 
+            top: -10px;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: fall linear forwards;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* TAP EFFECT SUNFLOWER */
+        .tap-sunflower {
+            position: fixed;
+            font-size: 24px; /* Size of the tap sunflower */
+            pointer-events: none; /* Prevents it from blocking actual clicks */
+            z-index: 9999;
+            transform: translate(-50%, -50%); /* Centers it exactly on the finger */
+            animation: floatFade 1s ease-out forwards;
+        }
+
+        @keyframes floatFade {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="abbiesing.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>Happy Birthday, Abbie! 🌻</h1>
+        
+        <div class="photo-container">
+            <img src="abbie1.jpg" alt="Happy Birthday Abbie" class="abbie-img">
+        </div>
+
+        <p class="intro">Wishing you the brightest and most joy-filled birthday!</p>
+        
+        <button id="surpriseBtn">Click for a Surprise!</button>
+        
+        <div id="miniGame">
+            <div class="game-title">Click the 3 sunflowers to unlock your surprise! 👇</div>
+            <div class="sunflower-grid">
+                <div class="flower-item" onclick="revealReason(1, this)">🌻</div>
+                <div class="flower-item" onclick="revealReason(2, this)">🌻</div>
+                <div class="flower-item" onclick="revealReason(3, this)">🌻</div>
+            </div>
+            <p id="reasonText" class="reason-text"></p>
+        </div>
+
+        <div id="hiddenMessage">
+            <p><strong>Happy birthday, Abbie! 🥳🤍</strong></p>
+            <p>You are not just a friend to me, but also a true disciple, a source of happiness, at syempre, ang habibi naming lahat. Grabe yung joy na dala mo sa buhay namin—your presence alone already makes everything lighter and happier. I’m so thankful to God for your life because you inspire us with your faith, your kindness, and the way you love people.</p>
+            <p>I pray that God will continue to guide you in every step you take, strengthen your heart, and bless you more than what you expect. Stay the same joyful, loving, and faithful person you are. We love you so much, Abbie! Enjoy your day, you deserve all the happiness today and always 💗🎂✨</p>
+            
+            <div class="bible-verse">
+                "The Lord bless you and keep you; the Lord make his face shine on you and be gracious to you; the Lord turn his face toward you and give you peace."
+                <strong>- Numbers 6:24-26</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('surpriseBtn');
+        const miniGame = document.getElementById('miniGame');
+        const message = document.getElementById('hiddenMessage');
+        const reasonText = document.getElementById('reasonText');
+        const bgMusic = document.getElementById('bgMusic');
+
+        let flowersClicked = 0;
+
+        // Button Click - Starts Music and Shows Game
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            miniGame.classList.add('visible-game');
+            
+            // Try to play music
+            bgMusic.play().catch(error => console.log("Audio autoplay was prevented by the browser."));
+        });
+
+        // Mini Game Logic
+        function revealReason(num, element) {
+            if (element.classList.contains('clicked')) return; 
+            
+            element.classList.add('clicked');
+            flowersClicked++;
+
+            if (num === 1) reasonText.innerText = "🌻 Sobrang light at saya mo kasama!";
+            if (num === 2) reasonText.innerText = "🌻 You inspire us with your faith!";
+            if (num === 3) reasonText.innerText = "🌻 Ikaw ang habibi naming lahat!";
+
+            if (flowersClicked === 3) {
+                setTimeout(() => {
+                    reasonText.innerText = "Yay! Message Unlocked! 🔓";
+                    reasonText.style.color = "#DAA520";
+                    reasonText.style.fontWeight = "bold";
+                    
+                    setTimeout(() => {
+                        message.classList.add('visible');
+                        createConfetti();
+                        
+                        setTimeout(() => {
+                            message.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 200);
+                    }, 600);
+                }, 800);
+            }
+        }
+
+        // Confetti Function
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) { 
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = Math.random() > 0.5 ? '#FFD700' : '#FFA500'; 
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.animationDelay = Math.random() * 1.5 + 's';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 6000);
+            }
+        }
+
+        // TAP EFFECT SCRIPT (Works on both mobile touch and desktop click)
+        document.addEventListener('pointerdown', function(e) {
+            // Gumawa ng bagong div para sa sunflower
+            const tapFlower = document.createElement('div');
+            tapFlower.classList.add('tap-sunflower');
+            tapFlower.innerText = '🌻';
+            
+            // Ilagay kung saan mismong pumindot yung user
+            tapFlower.style.left = e.clientX + 'px';
+            tapFlower.style.top = e.clientY + 'px';
+            
+            document.body.appendChild(tapFlower);
+
+            // Alisin yung sunflower pagkatapos ng animation (1 second) para hindi bumigat ang website
+            setTimeout(() => {
+                tapFlower.remove();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
